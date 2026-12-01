@@ -1,0 +1,24 @@
+# Bí mật — TUYỆT ĐỐI không đưa lên git
+keystore.properties
+keys/
+*.jks
+*.keystore
+local.properties
+
+# Gradle / build
+.gradle/
+.kotlin/
+build/
+app/build/
+captures/
+.cxx/
+
+# Sản phẩm build (APK 30 MB, không nên nằm trong git)
+dist/
+*.apk
+*.aab
+
+# IDE
+.idea/
+*.iml
+.DS_Store

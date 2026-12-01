@@ -1,0 +1,21 @@
+Bản quyền (c) 2026 Nguyễn Bá Duy (DuyMoiCode). Toàn bộ quyền được bảo lưu.
+
+MÃ NGUỒN NÀY CHỈ ĐƯỢC XEM VÀ TẢI VỀ ĐỂ THAM KHẢO / DÙNG CÁ NHÂN.
+
+Được phép:
+- Xem mã nguồn trên GitHub.
+- Tải mã nguồn hoặc APK về máy để đọc và dùng cho bản thân.
+- Trích dẫn đường link tới repo này.
+
+KHÔNG được phép nếu chưa có sự đồng ý bằng văn bản của tác giả:
+- Sửa đổi, cắt ghép, đổi tên rồi phát hành lại mã nguồn hoặc APK.
+- Dùng mã nguồn cho sản phẩm khác, thương mại hoặc công khai dưới tên khác.
+- Phát hành APK đã ký lại, hoặc bán, cho thuê, phân phối lại.
+
+Mọi đóng góp (pull request) gửi vào repo này được coi là đồng ý chuyển quyền sử dụng cho tác giả.
+
+PHẦN MỀM ĐƯỢC CUNG CẤP "NGUYÊN TRẠNG", KHÔNG KÈM BẢO HÀNH NÀO. Tác giả không chịu trách nhiệm
+cho bất kỳ thiệt hại nào phát sinh từ việc dùng phần mềm này.
+
+Thư viện bên thứ ba giữ giấy phép riêng của chúng (MediaPipe, CameraX, Jetpack Compose — Apache-2.0);
+xem mục "Thư viện dùng trong app" trong README.
