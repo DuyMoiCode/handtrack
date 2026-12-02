@@ -43,6 +43,10 @@ class CameraManager(
     }
 
     private var provider: ProcessCameraProvider? = null
+    /** SENSOR_ORIENTATION của camera đang bind (0/90/180/270). 0 = chưa biết. */
+    var lastSensorRotation: Int = 0
+        private set
+
     private var preview: Preview? = null
     private var analysis: ImageAnalysis? = null
 
@@ -141,7 +145,10 @@ class CameraManager(
             .also { it.setAnalyzer(executor, analyzer) }
 
         val selector = CameraSelector.Builder().requireLensFacing(requestedLens).build()
-        cameraProvider.bindToLifecycle(lifecycleOwner, selector, previewUseCase, analysisUseCase)
+        val bound = cameraProvider.bindToLifecycle(lifecycleOwner, selector, previewUseCase, analysisUseCase)
+        // Hướng cảm biến của camera đang dùng — quyết định có cần quay 180° preview hay không.
+        // Xiaomi 15 (cảm biến trước 270°) cần, Sony X5M1 (90°) không.
+        lastSensorRotation = runCatching { bound.cameraInfo.sensorRotationDegrees }.getOrDefault(0)
 
         preview = previewUseCase
         analysis = analysisUseCase

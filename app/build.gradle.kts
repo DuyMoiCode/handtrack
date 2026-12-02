@@ -17,8 +17,8 @@ android {
         applicationId = "vn.duymoicode.handtrack"
         minSdk = 26
         targetSdk = 35
-        versionCode = 36
-        versionName = "0.6.1"
+        versionCode = 41
+        versionName = "0.8.1"
         ndk { abiFilters += listOf("arm64-v8a") }
     }
 

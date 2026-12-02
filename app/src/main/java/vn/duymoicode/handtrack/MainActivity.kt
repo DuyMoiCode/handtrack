@@ -28,6 +28,7 @@ import androidx.core.view.WindowCompat
 import vn.duymoicode.handtrack.camera.CameraManager
 import android.view.HapticFeedbackConstants
 import vn.duymoicode.handtrack.data.DisplaySettings
+import vn.duymoicode.handtrack.data.FrameThrottle
 import android.content.res.Configuration
 import android.view.Surface
 import vn.duymoicode.handtrack.ar.ARCard
@@ -139,6 +140,7 @@ class MainActivity : ComponentActivity() {
 
     /** Preview có đang lật gương không — overlay phải lật y hệt. */
     @Volatile private var mirrorOverlay = false
+
     @Volatile private var lastSubmitMs = 0L
 
     @Volatile private var tickerRunning = true
@@ -392,7 +394,7 @@ class MainActivity : ComponentActivity() {
             analyzer = analyzer,
             executor = analysisExecutor,
             requestedLens = requestedLens,
-            mirrorPreview = DisplaySettings.MIRROR_PREVIEW,
+            mirrorPreview = settings.previewMirror,
             flipVertical = effectiveFlip(),
             previewSize = settings.previewSize,
             onBound = { bound ->
@@ -448,7 +450,7 @@ class MainActivity : ComponentActivity() {
                         imageWidth = imageWidth,
                         imageHeight = imageHeight,
                         // ảnh đưa vào model luôn chưa lật; overlay lật đúng như preview đang lật
-                        mirrored = mirrorOverlay,
+                        mirrored = mirrorOverlay != settings.skeletonFlipX,
                         nowMs = now,
                         captureMs = output.captureAtMs,
                         // Overlay KHÔNG lật khi lật preview: landmark đã đúng trong hệ màn hình
@@ -650,8 +652,11 @@ class MainActivity : ComponentActivity() {
             perf.onCameraFrame(captureAt)
 
             // Trần FPS do người dùng chọn — chỉ để bớt nóng, không phải cơ chế chính
-            val minInterval = 1000L / DisplaySettings.TARGET_FPS
-            if (captureAt - lastSubmitMs < minInterval) return@Analyzer
+            // Dung sai 6 ms: nguồn 30 fps (khung cách 33,3 ms) không bị loại oan như khi so với
+            // đúng 33 ms — đây là lý do FPS thực tế tụt từ 30 xuống ~20.
+            if (!FrameThrottle.shouldAccept(captureAt, lastSubmitMs, DisplaySettings.TARGET_FPS)) {
+                return@Analyzer
+            }
             lastSubmitMs = captureAt
 
             val target = settings.analysisSize
@@ -728,6 +733,12 @@ class MainActivity : ComponentActivity() {
 
 
     /** Lật preview 180° — dùng khi máy để ngang mà hình bị lộn ngược. */
+    /** Lật/tắt gương preview camera trước — dành cho máy hiển thị không gương (Sony Xperia). */
+    private fun togglePreviewMirror() {
+        settings.togglePreviewMirror()
+        if (hasPermission) startCamera()
+    }
+
     private fun cycleSkeletonRotation() {
         settings.cycleSkeletonRotation()
         processor.reset()
@@ -922,6 +933,16 @@ class MainActivity : ComponentActivity() {
                         settings.skeletonRotationLabel(),
                         highlight = settings.skeletonRotation != 0
                     ) { cycleSkeletonRotation() },
+                    SettingsRow(
+                        "Lật khung xương",
+                        settings.skeletonFlipXLabel(),
+                        highlight = settings.skeletonFlipX
+                    ) { settings.toggleSkeletonFlipX() },
+                    SettingsRow(
+                        "Gương hình (camera trước)",
+                        settings.previewMirrorLabel(),
+                        highlight = settings.previewMirror
+                    ) { togglePreviewMirror() },
                     SettingsRow(
                         "Đổi camera",
                         if (requestedLens == CameraSelector.LENS_FACING_FRONT) "trước → sau" else "sau → trước"

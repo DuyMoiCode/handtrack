@@ -6,7 +6,7 @@ import android.util.Size
 /**
  * Cấu hình hiển thị/tốc độ, lưu trong SharedPreferences để nhớ giữa các lần mở app.
  *
- * - Camera trước luôn hiển thị **kiểu gương** ([MIRROR_PREVIEW]); không có cài đặt để đổi.
+ * - Camera trước hiển thị **kiểu gương** theo cài đặt `previewMirror` (mặc định bật; Sony Xperia cần tắt).
  * - [analysisSize] là đòn bẩy chính của FPS: 640×360 nhẹ nhất, 1280×720 nét nhất. Cỡ này do
  *   app tự thu nhỏ (CameraX không có các cỡ đó cho luồng 16:9).
  * - FPS cố định [TARGET_FPS] = 30, không chỉnh trong cài đặt.
@@ -32,6 +32,38 @@ class DisplaySettings(context: Context) {
     }
 
     fun skeletonRotationLabel(): String = "${skeletonRotation * 90}°"
+
+    /**
+     * Lật gương preview camera trước (như soi gương).
+     *
+     * Mặc định bật. Một số máy (Sony Xperia) hiển thị camera trước **không** gương → hình bị "lật
+     * kiểu gương" so với tay thật, nên cần tắt được ngay trong app.
+     */
+    var previewMirror: Boolean
+        get() = prefs.getBoolean(KEY_MIRROR, true)
+        set(value) = prefs.edit().putBoolean(KEY_MIRROR, value).apply()
+
+    /**
+     * Lật ngang **khung xương** thêm một lần so với hình (dùng khi máy cho hình gương nhưng xương
+     * không khớp, hoặc ngược lại). Mặc định tắt — bình thường xương đi theo hình.
+     */
+    var skeletonFlipX: Boolean
+        get() = prefs.getBoolean(KEY_SKEL_FLIP_X, false)
+        set(value) = prefs.edit().putBoolean(KEY_SKEL_FLIP_X, value).apply()
+
+    fun toggleSkeletonFlipX(): Boolean {
+        skeletonFlipX = !skeletonFlipX
+        return skeletonFlipX
+    }
+
+    fun skeletonFlipXLabel(): String = if (skeletonFlipX) "lật" else "khớp hình"
+
+    fun togglePreviewMirror(): Boolean {
+        previewMirror = !previewMirror
+        return previewMirror
+    }
+
+    fun previewMirrorLabel(): String = if (previewMirror) "bật" else "tắt"
 
     /** Số bàn tay cho model: 1 (mặc định) hoặc 2. Chỉ tốn thêm khi thật sự có 2 tay trong khung. */
     /** Gõ tiếng Việt kiểu Telex (aa=â, aw=ă, as=á…). Mặc định bật. */
@@ -154,6 +186,8 @@ class DisplaySettings(context: Context) {
         private const val KEY_CONF = "confidence"
         private const val KEY_PINCH = "pinchEnter"
         private const val KEY_SKEL_ROT = "skeletonRotation"
+        private const val KEY_MIRROR = "previewMirror"
+        private const val KEY_SKEL_FLIP_X = "skeletonFlipX"
         private const val KEY_PREVIEW_W = "previewW"
         private const val KEY_PREVIEW_H = "previewH"
         private const val KEY_TELEX = "telex"
