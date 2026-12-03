@@ -45,6 +45,16 @@ thẻ ảnh/video (AR), đánh chữ Morse bằng ngón tay (có Telex tiếng V
 6. ⚙ để chỉnh: Engine (CPU/GPU), cỡ ảnh AI, cỡ camera, chiều khung xương, ngưỡng chạm, Telex,
    đổi camera trước/sau.
 
+## Cài đặt trong app (⚙)
+
+- **Số bàn tay**: 1 (nhẹ máy) hoặc 2 (cần cho hiệu ứng trái tim hai ngón trỏ).
+- **Gương hình (camera trước)**: bật cho máy hiển thị như soi gương; **tắt** cho máy hiển thị
+  không gương (một số Sony Xperia).
+- **Lật khung xương**: chỉnh nếu khung xương ngược phía so với hình trên máy lạ.
+- **Chiều khung xương**: xoay 0/90/180/270° cho ROM xử lý ảnh khác thường.
+- **Kích thước phân tích AI / quyền tin cậy / CPU–GPU / kích thước preview**: máy yếu nên hạ cỡ
+  phân tích và dùng CPU; số đo thật hiện ngay trên màn hình để tự đánh giá.
+
 ## Quyền riêng tư
 
 - Chỉ dùng quyền **CAMERA**. Không có quyền Internet, không đọc bộ nhớ ngoài (ảnh/video chọn qua
