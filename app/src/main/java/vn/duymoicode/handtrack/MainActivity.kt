@@ -621,9 +621,10 @@ class MainActivity : ComponentActivity() {
                 }
             },
                 forceCpu = settings.forceCpu,
-                // Luôn nhận tối đa 2 tay: hiệu ứng tim cần **hai** đầu ngón trỏ của hai tay.
-                // Đo trên VPS cho thấy 2 tay không chậm hơn 1 tay (24,4 ms vs 26,6 ms).
-                numHands = maxOf(2, settings.numHands),
+                // Tôn trọng cài đặt "Số bàn tay" (1 hoặc 2). Trước đây ép `maxOf(2, …)` khiến
+                // cài đặt này không có tác dụng (lúc nào model cũng nhận 2 tay). Chọn 2 để dùng
+                // hiệu ứng tim hai ngón trỏ.
+                numHands = settings.numHands,
                 confidence = settings.confidence)
 
             perf.setDelegateNote(created.delegateNote)
@@ -732,7 +733,6 @@ class MainActivity : ComponentActivity() {
     }
 
 
-    /** Lật preview 180° — dùng khi máy để ngang mà hình bị lộn ngược. */
     /** Lật/tắt gương preview camera trước — dành cho máy hiển thị không gương (Sony Xperia). */
     private fun togglePreviewMirror() {
         settings.togglePreviewMirror()

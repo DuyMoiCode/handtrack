@@ -24,8 +24,8 @@ class DisplaySettingsTest {
     @Test
     fun defaultsAreBalancedAndSelfieMirrored() {
         val s = settings()
-        // Camera trước luôn gương và FPS cố định 30 — hai thứ này không còn trong cài đặt.
-        assertTrue("camera trước luôn hiển thị kiểu gương", DisplaySettings.MIRROR_PREVIEW)
+        // Gương camera trước là cài đặt được (mặc định bật) và FPS cố định 30.
+        assertTrue("camera trước mặc định gương", s.previewMirror)
         assertEquals(30, DisplaySettings.TARGET_FPS)
         assertEquals(Size(1920, 1080), s.previewSize)
         // 960×540 là mặc định: đo thật nhanh nhất (25,0 ms) trong ba cỡ, độ chính xác như 1280×720

@@ -177,7 +177,6 @@ class DisplaySettings(context: Context) {
         const val TARGET_FPS = 30
 
         /** Camera trước luôn hiển thị kiểu gương (selfie). */
-        const val MIRROR_PREVIEW = true
 
         /** Preview quay 180° khi máy nằm ngang (ROM của máy này hiển thị ngược ở màn ngang). */
         const val PREVIEW_FLIP_IN_LANDSCAPE = true

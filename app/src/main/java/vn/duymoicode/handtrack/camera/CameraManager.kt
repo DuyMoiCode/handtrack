@@ -43,9 +43,6 @@ class CameraManager(
     }
 
     private var provider: ProcessCameraProvider? = null
-    /** SENSOR_ORIENTATION của camera đang bind (0/90/180/270). 0 = chưa biết. */
-    var lastSensorRotation: Int = 0
-        private set
 
     private var preview: Preview? = null
     private var analysis: ImageAnalysis? = null
@@ -140,15 +137,15 @@ class CameraManager(
             .setTargetRotation(targetRotation)
             .setResolutionSelector(sizeSelector(ANALYSIS_STREAM_SIZE))
             .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
-            .setOutputImageFormat(ImageAnalysis.OUTPUT_IMAGE_FORMAT_RGBA_8888)
+            // Dùng YUV_420_888 — định dạng GỐC của cảm biến. RGBA buộc camera phải chuyển đổi
+            // thêm một bước và trên nhiều máy (Snapdragon 845…) làm cảm biến bị ghìm còn ~15 fps,
+            // dù CPU/GPU vẫn nhàn rỗi. YUV cho đủ tốc độ cảm biến; FrameConverter tự chuyển YUV→RGB.
+            .setOutputImageFormat(ImageAnalysis.OUTPUT_IMAGE_FORMAT_YUV_420_888)
             .build()
             .also { it.setAnalyzer(executor, analyzer) }
 
         val selector = CameraSelector.Builder().requireLensFacing(requestedLens).build()
-        val bound = cameraProvider.bindToLifecycle(lifecycleOwner, selector, previewUseCase, analysisUseCase)
-        // Hướng cảm biến của camera đang dùng — quyết định có cần quay 180° preview hay không.
-        // Xiaomi 15 (cảm biến trước 270°) cần, Sony X5M1 (90°) không.
-        lastSensorRotation = runCatching { bound.cameraInfo.sensorRotationDegrees }.getOrDefault(0)
+        cameraProvider.bindToLifecycle(lifecycleOwner, selector, previewUseCase, analysisUseCase)
 
         preview = previewUseCase
         analysis = analysisUseCase
